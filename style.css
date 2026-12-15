@@ -1,7 +1,140 @@
-body {
-    background-color: #f8fafc;
+/* =========================================================
+   EDIÇÃO ESPECIAL DE NATAL - ARIEL UNIDAS (VISUAL EDITORIAL)
+   ========================================================= */
+:root {
+    --natal-vinho: #7f1d1d;
+    --natal-vermelho: #b91c1c;
+    --natal-verde: #065f46;
+    --natal-verde-vivo: #10b981;
+    --natal-ouro: #f59e0b;
+    --natal-ouro-claro: #fde68a;
+    --noite-profunda: #090d16;
+}
+
+body.tema-natal {
+    background-color: #f6f7f9;
+    background-image:
+        radial-gradient(ellipse 85% 45% at 50% -10%, rgba(185, 28, 28, 0.08) 0%, transparent 70%),
+        radial-gradient(circle at 12% 22%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 35%, rgba(6, 95, 70, 0.07) 0%, transparent 48%),
+        linear-gradient(180deg, #faf8f5 0%, #f4f6f9 45%, #eef2f6 100%);
+    background-attachment: fixed;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: #1e293b;
+    min-height: 100vh;
+}
+
+/* Fundo Editorial Natalino (Luzes Bokeh Suaves + Filigrana Dourada) */
+.fundo-editorial-natal {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.aurora-natal-esquerda {
+    position: absolute;
+    top: -120px;
+    left: -140px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.13) 0%, rgba(185, 28, 28, 0.05) 45%, transparent 72%);
+    filter: blur(28px);
+}
+
+.aurora-natal-direita {
+    position: absolute;
+    bottom: -140px;
+    right: -120px;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(6, 95, 70, 0.11) 0%, rgba(245, 158, 11, 0.06) 45%, transparent 72%);
+    filter: blur(32px);
+}
+
+.filigrana-natal-topo {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    opacity: 0.85;
+}
+
+.bokeh-natal {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(18px);
+    opacity: 0.45;
+    animation: flutuarBokeh 9s ease-in-out infinite alternate;
+}
+
+.bokeh-1 {
+    width: 150px;
+    height: 150px;
+    top: 14%;
+    left: 6%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 70%);
+}
+
+.bokeh-2 {
+    width: 190px;
+    height: 190px;
+    top: 28%;
+    right: 7%;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.14), transparent 70%);
+    animation-delay: 1.8s;
+}
+
+.bokeh-3 {
+    width: 130px;
+    height: 130px;
+    top: 58%;
+    left: 4%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 70%);
+    animation-delay: 3.2s;
+}
+
+.bokeh-4 {
+    width: 170px;
+    height: 170px;
+    bottom: 12%;
+    right: 14%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%);
+    animation-delay: 2.4s;
+}
+
+.bokeh-5 {
+    width: 110px;
+    height: 110px;
+    bottom: 22%;
+    left: 22%;
+    background: radial-gradient(circle, rgba(185, 28, 28, 0.12), transparent 70%);
+    animation-delay: 4.1s;
+}
+
+@keyframes flutuarBokeh {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-16px) scale(1.07); }
+}
+
+/* Canvas de Neve em Paralaxe */
+#canvas-neve-natal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1050;
+}
+
+/* Navbar Natalina */
+.navbar-natal {
+    background: linear-gradient(90deg, #0f172a 0%, #450a0a 50%, #0f172a 100%) !important;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
 }
 
 .navbar-brand {
@@ -9,9 +142,83 @@ body {
     letter-spacing: -0.5px;
 }
 
+.logo-natal-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 4px;
+}
+
+.gorro-natal-svg {
+    position: absolute;
+    top: -9px;
+    left: -6px;
+    transform: rotate(-16deg);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+}
+
+.subtitulo-natal {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--natal-ouro-claro);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* Cordão de Luzes Pisca-Pisca na base da Navbar */
+.cordao-luzes-natal {
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    pointer-events: none;
+    overflow: hidden;
+    height: 12px;
+}
+
+.cordao-luzes-natal span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    animation: piscaNatal 2.2s infinite ease-in-out;
+}
+
+.cordao-luzes-natal span:nth-child(4n+1) {
+    background-color: #ef4444;
+    box-shadow: 0 0 8px #ef4444, 0 0 14px rgba(239, 68, 68, 0.7);
+    animation-delay: 0s;
+}
+.cordao-luzes-natal span:nth-child(4n+2) {
+    background-color: #fbbf24;
+    box-shadow: 0 0 8px #fbbf24, 0 0 14px rgba(251, 191, 36, 0.7);
+    animation-delay: 0.55s;
+}
+.cordao-luzes-natal span:nth-child(4n+3) {
+    background-color: #10b981;
+    box-shadow: 0 0 8px #10b981, 0 0 14px rgba(16, 185, 129, 0.7);
+    animation-delay: 1.1s;
+}
+.cordao-luzes-natal span:nth-child(4n+4) {
+    background-color: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.7);
+    animation-delay: 1.65s;
+}
+
+@keyframes piscaNatal {
+    0%, 100% { opacity: 1; transform: scale(1.1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+}
+
 /* Skeleton Loading */
 .skeleton {
-    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background: linear-gradient(90deg, #e2e8f0 25%, #fef3c7 50%, #e2e8f0 75%);
     background-size: 200% 100%;
     animation: loading 1.5s infinite;
     border-radius: 8px;
@@ -42,13 +249,13 @@ body {
 }
 
 .banner-grupo-inner.com-texto {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #064e3b 100%);
+    border: 1px solid rgba(245, 158, 11, 0.35);
     border-radius: 14px;
     padding: 10px 16px;
     color: #ffffff;
     justify-content: space-between;
-    box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.25);
+    box-shadow: 0 10px 24px -8px rgba(127, 29, 29, 0.35);
 }
 
 .banner-grupo-info {
@@ -64,28 +271,28 @@ body {
 }
 
 .btn-grupo-wpp {
-    background-color: #ffffff;
-    color: #0f172a !important;
-    border: 1px solid #cbd5e1;
-    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+    color: #7f1d1d !important;
+    border: 1px solid #f59e0b;
+    font-weight: 800;
     font-size: 0.8rem;
     padding: 7px 16px;
     border-radius: 30px;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.18);
     white-space: nowrap;
 }
 
 .btn-grupo-wpp i {
-    color: #10b981;
+    color: #059669;
 }
 
 .btn-grupo-wpp:hover {
-    background-color: #10b981;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
     border-color: #10b981;
     color: #ffffff !important;
     transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.28);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
 }
 
 .btn-grupo-wpp:hover i {
@@ -93,8 +300,8 @@ body {
 }
 
 .banner-grupo-inner.com-texto .btn-grupo-wpp {
-    background-color: #10b981;
-    border-color: #10b981;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    border-color: #34d399;
     color: #ffffff !important;
 }
 
@@ -108,10 +315,10 @@ body {
     align-items: center;
     gap: 6px;
     font-size: 0.72rem;
-    font-weight: 600;
-    color: #059669;
+    font-weight: 700;
+    color: #065f46;
     background-color: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    border: 1px solid #6ee7b7;
     padding: 3px 10px;
     border-radius: 20px;
 }
@@ -130,23 +337,51 @@ body {
     100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
-/* Estilo dos Cards (PC) */
+/* Wrapper do Card para permitir o Chapeuzinho no canto esquerdo sem ser cortado */
+.card-vehicle-wrapper {
+    position: relative;
+    height: 100%;
+    transition: transform 0.22s ease;
+}
+
+.card-vehicle-wrapper:hover {
+    transform: translateY(-4px);
+}
+
+/* Chapeuzinho de Papai Noel no canto superior esquerdo de cada card */
+.gorro-card-natal {
+    position: absolute;
+    top: -11px;
+    left: -7px;
+    width: 30px;
+    height: 30px;
+    transform: rotate(-18deg);
+    z-index: 15;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* Estilo dos Cards Natalinos (PC) */
 .card-vehicle {
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(6px);
     border-radius: 16px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-top: 3px solid #b91c1c;
     overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: box-shadow 0.22s ease, border-color 0.22s ease;
     cursor: pointer;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    position: relative;
+    box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.08);
 }
 
-.card-vehicle:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1);
+.card-vehicle-wrapper:hover .card-vehicle {
+    border-color: #f59e0b;
+    box-shadow: 0 16px 30px -10px rgba(185, 28, 28, 0.18), 0 0 0 1px rgba(245, 158, 11, 0.45);
 }
 
 .img-vehicle-wrapper {
@@ -160,24 +395,37 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card-vehicle-wrapper:hover .img-vehicle {
+    transform: scale(1.03);
 }
 
 /* Tags dos Veículos (Empilhamento Automático sem Sobreposição) */
 .tag-status {
     position: absolute;
     top: 10px;
-    left: 10px;
+    left: 16px;
     padding: 4px 10px;
     border-radius: 20px;
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-size: 0.68rem;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-.tag-status-disponivel { background-color: rgba(16, 185, 129, 0.9); color: #fff; }
-.tag-status-vendido { background-color: rgba(239, 68, 68, 0.9); color: #fff; }
+.tag-status-disponivel {
+    background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+    color: #fff;
+}
+
+.tag-status-vendido {
+    background-color: rgba(100, 116, 139, 0.92);
+    color: #fff;
+}
 
 .tags-feature-stack {
     position: absolute;
@@ -194,16 +442,32 @@ body {
 .tag-feature {
     padding: 3px 8px;
     border-radius: 6px;
-    font-size: 0.65rem;
-    font-weight: 700;
+    font-size: 0.64rem;
+    font-weight: 800;
     line-height: 1.2;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
-.tag-feature-novidade { background-color: #3b82f6; color: #fff; }
-.tag-feature-baixou { background-color: #f59e0b; color: #fff; }
-.tag-feature-video { background-color: #dc2626; color: #fff; }
-.tag-feature-laudo { background-color: #059669; color: #fff; }
+.tag-feature-novidade {
+    background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+    color: #fff;
+}
+
+.tag-feature-baixou {
+    background: linear-gradient(135deg, #991b1b 0%, #ef4444 100%);
+    color: #fff;
+}
+
+.tag-feature-video {
+    background-color: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+.tag-feature-laudo {
+    background-color: #065f46;
+    color: #fff;
+}
 
 .card-vehicle-body {
     padding: 14px;
@@ -228,7 +492,8 @@ body {
 }
 
 .spec-pill {
-    background-color: #f1f5f9;
+    background-color: #f8fafc;
+    border: 1px solid #f1f5f9;
     padding: 4px 8px;
     border-radius: 6px;
     font-size: 0.72rem;
@@ -244,14 +509,14 @@ body {
 }
 
 .price-container {
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px dashed #fecaca;
     padding-top: 10px;
 }
 
 .price-label {
     font-size: 0.65rem;
-    color: #64748b;
-    font-weight: 700;
+    color: #b91c1c;
+    font-weight: 800;
     text-transform: uppercase;
     display: block;
 }
@@ -259,7 +524,7 @@ body {
 .price-value {
     font-size: 1.1rem;
     font-weight: 800;
-    color: #1e3a8a;
+    color: #065f46;
 }
 
 /* Filtros Modificados para Quebrar Linha sem Rolagem */
@@ -276,34 +541,43 @@ body {
     font-weight: 600;
     padding: 6px 12px;
     border: 1px solid #cbd5e1;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.95);
     color: #475569;
     white-space: nowrap;
     flex: 1 1 auto;
     text-align: center;
+    transition: all 0.18s ease;
+}
+
+.btn-filter-pill:hover {
+    border-color: #b91c1c;
+    color: #b91c1c;
 }
 
 .btn-filter-pill.active {
-    background-color: #1e3a8a;
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
     color: #fff;
-    border-color: #1e3a8a;
+    border-color: #991b1b;
+    box-shadow: 0 4px 10px rgba(185, 28, 28, 0.25);
 }
 
 .active-margem {
-    background-color: #059669 !important;
+    background: linear-gradient(135deg, #065f46 0%, #10b981 100%) !important;
     color: #fff !important;
     border-color: #059669 !important;
 }
 
-/* Letreiro / Ticker */
-.ticker-wrap {
+/* Letreiro / Ticker Natalino */
+.ticker-wrap.ticker-natal {
     width: 100%;
     overflow: hidden;
-    background: #0f172a;
+    background: linear-gradient(90deg, #450a0a 0%, #0f172a 50%, #064e3b 100%);
     color: #fff;
-    padding: 8px 0;
+    padding: 9px 0 8px;
     font-size: 0.82rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+    position: relative;
+    z-index: 2;
 }
 
 .ticker-move {
@@ -334,37 +608,38 @@ body {
     border-radius: 12px;
 }
 
-/* Botão Flutuante Discreto do WhatsApp */
+/* Botão Flutuante Discreto do WhatsApp com Toque Dourado */
 .btn-whatsapp-flutuante {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    width: 52px;
-    height: 52px;
-    background-color: #10b981;
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+    border: 2px solid #fbbf24;
     color: #ffffff !important;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.55rem;
-    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.38);
+    box-shadow: 0 8px 22px rgba(6, 95, 70, 0.42);
     z-index: 1040;
     text-decoration: none;
-    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-whatsapp-flutuante:hover {
-    background-color: #059669;
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 12px 26px rgba(16, 185, 129, 0.48);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 26px rgba(245, 158, 11, 0.45);
 }
 
 /* MELHORIAS EXCLUSIVAS PARA CELULAR (TELAS < 768px) */
 @media (max-width: 767.98px) {
-    body { padding-bottom: 70px; }
+    body.tema-natal { padding-bottom: 70px; }
     .container { padding-left: 12px; padding-right: 12px; }
-    .navbar-brand { font-size: 1.05rem; }
+    .navbar-brand { font-size: 1.02rem; }
+    .subtitulo-natal { font-size: 0.58rem; }
 
     .banner-grupo-inner { flex-direction: column; align-items: stretch; gap: 8px; text-align: center; }
     .banner-grupo-inner.com-texto { padding: 10px 12px; border-radius: 12px; }
@@ -380,15 +655,22 @@ body {
     .btn-filter-pill { font-size: 0.72rem; padding: 5px 9px; }
 
     /* Ajuste na imagem e layout do card */
+    .gorro-card-natal {
+        top: -9px;
+        left: -5px;
+        width: 24px;
+        height: 24px;
+    }
+
     .img-vehicle-wrapper { height: 135px; }
     .card-vehicle { border-radius: 12px; }
     .card-vehicle-body { padding: 10px; }
     .vehicle-title { font-size: 0.82rem; line-height: 1.25; margin-bottom: 6px; }
 
     /* Ajustes nos badges e tags */
-    .tag-status { font-size: 0.56rem; padding: 3px 6px; top: 6px; left: 6px; }
+    .tag-status { font-size: 0.54rem; padding: 3px 6px; top: 6px; left: 12px; }
     .tags-feature-stack { top: 6px; right: 6px; gap: 3px; }
-    .tag-feature { font-size: 0.53rem; padding: 2px 5px; }
+    .tag-feature { font-size: 0.52rem; padding: 2px 5px; }
 
     /* Grid interno do card mais compacto */
     .specs-grid { gap: 4px; margin-bottom: 8px; }
