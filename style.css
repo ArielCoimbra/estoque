@@ -1,490 +1,412 @@
-:root {
-    --bg-site: #f6f8fa;
-    --brand-dark: #090d16;
-    --brand-primary: #1e40af;
-    --brand-success: #10b981;
-    --card-bg: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --border-color: #e2e8f0;
+body {
+    background-color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
 }
 
-body { 
-    background-color: var(--bg-site); 
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    color: var(--text-main);
-    padding-top: 140px;
-}
-
-@media (min-width: 768px) {
-    body { 
-        padding-top: 130px; 
-    }
-}
-
-/* LETREIRO EXCLUSIVO NO TOPO */
-.faixa-novidades-container {
-    background-color: var(--brand-dark);
-    color: #ffffff;
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 6px 0;
-    font-size: 0.85rem;
-    font-weight: 600;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1030;
-    letter-spacing: 0.5px;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-
-.faixa-novidades-wrapper {
-    display: inline-block;
-    padding-left: 100%;
-    animation: letreiroCorrendo 30s linear infinite;
-}
-
-.faixa-novidades-wrapper:hover {
-    animation-play-state: paused;
-    cursor: pointer;
-}
-
-.item-ticker {
-    display: inline-block;
-    margin-right: 80px;
-}
-
-@keyframes letreiroCorrendo {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-100%, 0, 0); }
-}
-
-/* NAVBAR PREMIUM */
-.navbar-premium {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    padding: 0.8rem 0;
-    position: fixed;
-    top: 32px;
-    left: 0;
-    width: 100%;
-    z-index: 1020;
-}
-
-.navbar-brand-title {
+.navbar-brand {
     font-weight: 800;
-    font-size: 1.2rem;
     letter-spacing: -0.5px;
-    color: var(--brand-dark);
-    text-transform: uppercase;
-    cursor: pointer;
 }
 
-/* GAVETA LATERAL DO MENU (OFFCANVAS) */
-.offcanvas {
-    border-left: none;
-    background-color: var(--brand-dark);
-    color: white;
-    width: 300px;
-    z-index: 1070;
+/* Skeleton Loading */
+.skeleton {
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 8px;
 }
 
-.offcanvas-body {
-    padding-top: 50px !important;
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
-.menu-link-item {
+.skeleton-img { height: 180px; width: 100%; }
+.skeleton-text { height: 14px; margin-bottom: 8px; width: 80%; }
+.skeleton-text.short { width: 40%; }
+
+/* Banner Destaque / Botão Grupo de Repasse */
+.banner-grupo-repasse {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+.banner-grupo-inner {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 12px;
-    color: rgba(255,255,255,0.8);
-    text-decoration: none;
-    padding: 14px 16px;
-    border-radius: 12px;
-    font-weight: 600;
-    transition: all 0.2s ease-in-out;
-    margin-bottom: 10px;
-    white-space: nowrap;
 }
 
-.menu-link-item:hover, .menu-link-item:active {
-    background: rgba(255,255,255,0.08);
-    color: white;
-}
-
-.menu-link-item.active-item {
-    background: var(--brand-primary);
-    color: white;
-}
-
-/* COMPONENTE DE BUSCA E SELECTS PRO */
-.search-wrapper {
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 4px 10px;
-    box-shadow: 0 4px 20px -2px rgba(0,0,0,0.03);
-    transition: border-color 0.2s ease;
-}
-
-.search-wrapper:focus-within {
-    border-color: var(--brand-primary);
-}
-
-.search-input {
-    border: none;
-    outline: none;
-    padding: 8px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--brand-dark);
-    width: 100%;
-}
-
-.select-premium-filtro {
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-main);
-    padding: 8px 12px;
-    box-shadow: 0 4px 15px -2px rgba(0,0,0,0.02);
-    outline: none;
-}
-
-/* BANNER DE ANÚNCIO */
-.banner-premium {
+.banner-grupo-inner.com-texto {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    border-radius: 20px;
-    padding: 20px;
-    color: white;
-    overflow: hidden;
-    box-shadow: 0 20px 40px -15px rgba(15,23,42,0.15);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 10px 16px;
+    color: #ffffff;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.25);
 }
 
-/* BARRA DE FILTROS TOTALMENTE VISÍVEL */
-.filter-grid-container {
+.banner-grupo-info {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    justify-content: flex-start;
-    -webkit-overflow-scrolling: touch;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
 }
 
-.btn-filter-pill {
-    background: #ffffff;
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    padding: 6px 12px;
+.banner-grupo-acao {
+    flex-shrink: 0;
+}
+
+.btn-grupo-wpp {
+    background-color: #ffffff;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 7px 16px;
     border-radius: 30px;
-    font-weight: 600;
-    font-size: 0.78rem;
-    white-space: nowrap;
     transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    white-space: nowrap;
+}
+
+.btn-grupo-wpp i {
+    color: #10b981;
+}
+
+.btn-grupo-wpp:hover {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.28);
+}
+
+.btn-grupo-wpp:hover i {
+    color: #ffffff;
+}
+
+.banner-grupo-inner.com-texto .btn-grupo-wpp {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #ffffff !important;
+}
+
+.banner-grupo-inner.com-texto .btn-grupo-wpp i {
+    color: #ffffff;
+}
+
+/* Status de Atualização ao Vivo */
+.badge-atualizacao {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    flex: 1 1 auto;
-    justify-content: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #059669;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 3px 10px;
+    border-radius: 20px;
 }
 
-.btn-filter-pill:active {
-    transform: scale(0.95);
+.ponto-vivo {
+    width: 7px;
+    height: 7px;
+    background-color: #10b981;
+    border-radius: 50%;
+    animation: pulsarVerde 1.8s infinite;
 }
 
-@media (min-width: 768px) {
-    .btn-filter-pill { 
-        padding: 8px 18px; 
-        font-size: 0.85rem; 
-        flex: 0 1 auto; 
-    }
+@keyframes pulsarVerde {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+    70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
-.btn-filter-pill.active {
-    background: var(--brand-dark) !important;
-    color: #ffffff !important;
-    border-color: var(--brand-dark) !important;
-}
-
-.btn-filter-pill.btn-margem-toggle.active-margem {
-    background: var(--brand-success) !important;
-    color: white !important;
-    border-color: var(--brand-success) !important;
-}
-
-/* CARDS DOS VEÍCULOS */
+/* Estilo dos Cards (PC) */
 .card-vehicle {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
+    background: #ffffff;
     border-radius: 16px;
+    border: 1px solid #e2e8f0;
     overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.215, 0.610, 0.355, 1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    position: relative;
-    cursor: pointer;
+    justify-content: space-between;
 }
 
-.card-vehicle:active {
-    transform: scale(0.98);
-}
-
-@media (min-width: 768px) {
-    .card-vehicle { 
-        border-radius: 24px; 
-    }
-    .card-vehicle:hover { 
-        transform: translateY(-6px); 
-        box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.08); 
-        border-color: #cbd5e1; 
-    }
+.card-vehicle:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1);
 }
 
 .img-vehicle-wrapper {
     position: relative;
-    background-color: #f8fafc;
+    height: 190px;
+    background-color: #0f172a;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .img-vehicle {
-    height: 130px;
-    object-fit: contain;
     width: 100%;
-    padding: 6px;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    height: 100%;
+    object-fit: cover;
 }
 
-.card-vehicle:hover .img-vehicle {
-    transform: scale(1.03);
-}
-
-@media (min-width: 768px) {
-    .img-vehicle { 
-        height: 220px; 
-        padding: 12px; 
-    }
-}
-
-/* BADGES & TAGS DE STATUS */
-.tag-status { 
-    position: absolute; 
-    top: 10px; 
-    left: 10px; 
-    font-size: 0.6rem; 
-    font-weight: 700; 
-    padding: 4px 8px; 
-    border-radius: 8px; 
-    z-index: 10; 
-    text-transform: uppercase; 
-}
-
-.tag-status-disponivel { 
-    background: rgba(16, 185, 129, 0.95); 
-    color: white; 
-}
-
-.tag-status-vendido { 
-    background: rgba(100, 116, 139, 0.9); 
-    color: white; 
-}
-
-.tag-feature { 
-    position: absolute; 
-    right: 10px; 
-    font-size: 0.6rem; 
-    font-weight: 700; 
-    padding: 4px 8px; 
-    border-radius: 8px; 
-    color: white; 
-    z-index: 10; 
-}
-
-.tag-feature-novidade { 
+/* Tags dos Veículos (Empilhamento Automático sem Sobreposição) */
+.tag-status {
+    position: absolute;
     top: 10px;
-    background: #f59e0b; 
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
 }
 
-.tag-feature-baixou { 
-    top: 34px;
-    background: #ef4444; 
+.tag-status-disponivel { background-color: rgba(16, 185, 129, 0.9); color: #fff; }
+.tag-status-vendido { background-color: rgba(239, 68, 68, 0.9); color: #fff; }
+
+.tags-feature-stack {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    z-index: 2;
+    pointer-events: none;
 }
 
-.tag-feature-laudo {
-    top: 58px;
-    background: #1e3a8a; /* Azul escuro corporativo */
+.tag-feature {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-@media (max-width: 767px) {
-    .tag-feature-novidade {
-        top: 8px;
-        font-size: 0.55rem;
-        padding: 3px 6px;
-    }
-    .tag-feature-baixou {
-        top: 28px;
-        font-size: 0.55rem;
-        padding: 3px 6px;
-    }
-    .tag-feature-laudo {
-        top: 48px;
-        font-size: 0.55rem;
-        padding: 3px 6px;
-    }
-}
+.tag-feature-novidade { background-color: #3b82f6; color: #fff; }
+.tag-feature-baixou { background-color: #f59e0b; color: #fff; }
+.tag-feature-video { background-color: #dc2626; color: #fff; }
+.tag-feature-laudo { background-color: #059669; color: #fff; }
 
 .card-vehicle-body {
-    padding: 0.9rem;
+    padding: 14px;
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    flex-grow: 1;
 }
 
 .vehicle-title {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    color: var(--brand-dark);
+    color: #0f172a;
     margin-bottom: 8px;
-    line-height: 1.2;
 }
 
 .specs-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 12px;
 }
 
 .spec-pill {
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
-    padding: 4px 6px;
-    border-radius: 8px;
-    font-size: 0.7rem;
-    font-weight: 600;
+    background-color: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
     color: #475569;
 }
 
 .spec-pill span {
-    color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 600;
     display: block;
-    font-size: 0.58rem;
+    font-size: 0.62rem;
+    color: #94a3b8;
     text-transform: uppercase;
 }
 
 .price-container {
-    border-top: 1px solid var(--border-color);
-    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 10px;
+}
+
+.price-label {
+    font-size: 0.65rem;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+}
+
+.price-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1e3a8a;
+}
+
+/* Filtros Modificados para Quebrar Linha sem Rolagem */
+.filter-grid-container {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-start;
 }
 
-.price-label { 
-    font-size: 0.58rem; 
-    font-weight: 700; 
-    color: var(--text-muted); 
-    display: block; 
+.btn-filter-pill {
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #475569;
+    white-space: nowrap;
+    flex: 1 1 auto;
+    text-align: center;
 }
 
-.price-value { 
-    font-size: 1.05rem; 
-    font-weight: 800; 
-    color: var(--brand-primary); 
+.btn-filter-pill.active {
+    background-color: #1e3a8a;
+    color: #fff;
+    border-color: #1e3a8a;
 }
 
-/* DESIGN SKELETON OTIMIZADO (EFEITO CARREGANDO SHIMMER) */
-.skeleton {
-    background: #e2e8f0;
-    background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
+.active-margem {
+    background-color: #059669 !important;
+    color: #fff !important;
+    border-color: #059669 !important;
 }
 
-@keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
+/* Letreiro / Ticker */
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 0;
+    font-size: 0.82rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.skeleton-img { 
-    width: 100%; 
-    height: 130px; 
-    border-radius: 16px 16px 0 0; 
+.ticker-move {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker 35s linear infinite;
 }
 
-.skeleton-text { 
-    height: 14px; 
-    margin-bottom: 8px; 
-    border-radius: 4px; 
-    width: 80%; 
+.ticker-move:hover {
+    animation-play-state: paused;
 }
 
-.skeleton-text.short { 
-    width: 50%; 
+.item-ticker {
+    display: inline-block;
+    margin-right: 30px;
+    cursor: pointer;
 }
 
-/* FIX MODAL BUTTON CLOSER & MODAIS */
-.modal-content { 
-    border-radius: 20px; 
-    border: none; 
-    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+@keyframes ticker {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
 }
 
-.botao-fechar-modal-mestre {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 2000 !important;
-    background-color: #ffffff !important;
+.modal-carousel-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Botão Flutuante Discreto do WhatsApp */
+.btn-whatsapp-flutuante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    background-color: #10b981;
+    color: #ffffff !important;
     border-radius: 50%;
-    padding: 10px !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    opacity: 1 !important;
-    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.38);
+    z-index: 1040;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.modal-carousel-img { 
-    width: 100%; 
-    height: 250px; 
-    object-fit: contain; 
-    background-color: #090d16; 
+.btn-whatsapp-flutuante:hover {
+    background-color: #059669;
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 26px rgba(16, 185, 129, 0.48);
 }
 
-@media (min-width: 768px) {
-    .modal-carousel-img {
-        height: 380px;
+/* MELHORIAS EXCLUSIVAS PARA CELULAR (TELAS < 768px) */
+@media (max-width: 767.98px) {
+    body { padding-bottom: 70px; }
+    .container { padding-left: 12px; padding-right: 12px; }
+    .navbar-brand { font-size: 1.05rem; }
+
+    .banner-grupo-inner { flex-direction: column; align-items: stretch; gap: 8px; text-align: center; }
+    .banner-grupo-inner.com-texto { padding: 10px 12px; border-radius: 12px; }
+    .banner-grupo-info { justify-content: center; text-align: center; }
+    .banner-grupo-repasse .texto-banner { font-size: 0.76rem; line-height: 1.35; }
+    .banner-grupo-acao { width: 100%; }
+    .btn-grupo-wpp { width: 100%; justify-content: center; font-size: 0.78rem; padding: 8px 14px; }
+
+    .badge-atualizacao { font-size: 0.65rem; padding: 2px 8px; }
+
+    /* Ajuste dos botões de categorias no celular */
+    .filter-grid-container { gap: 5px; }
+    .btn-filter-pill { font-size: 0.72rem; padding: 5px 9px; }
+
+    /* Ajuste na imagem e layout do card */
+    .img-vehicle-wrapper { height: 135px; }
+    .card-vehicle { border-radius: 12px; }
+    .card-vehicle-body { padding: 10px; }
+    .vehicle-title { font-size: 0.82rem; line-height: 1.25; margin-bottom: 6px; }
+
+    /* Ajustes nos badges e tags */
+    .tag-status { font-size: 0.56rem; padding: 3px 6px; top: 6px; left: 6px; }
+    .tags-feature-stack { top: 6px; right: 6px; gap: 3px; }
+    .tag-feature { font-size: 0.53rem; padding: 2px 5px; }
+
+    /* Grid interno do card mais compacto */
+    .specs-grid { gap: 4px; margin-bottom: 8px; }
+    .spec-pill { padding: 3px 5px; font-size: 0.65rem; border-radius: 4px; }
+    .spec-pill span { font-size: 0.55rem; }
+
+    .price-container { padding-top: 6px; }
+    .price-label { font-size: 0.55rem; }
+    .price-value { font-size: 0.95rem; }
+
+    .btn-acessar-card { font-size: 0.7rem; padding: 3px 8px; }
+    .modal-carousel-img { height: 210px; }
+
+    .btn-whatsapp-flutuante {
+        bottom: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.4rem;
     }
-}
-
-.loja-input-style { 
-    border-radius: 14px; 
-    padding: 12px; 
-    font-size: 1.1rem; 
-    font-weight: 700; 
-    border: 2px solid var(--border-color); 
-    text-align: center; 
-}
-
-.btn-premium-action { 
-    background: var(--brand-dark); 
-    color: white; 
-    font-weight: 600; 
-    border-radius: 14px; 
-    padding: 12px; 
-    border: none; 
-    transition: opacity 0.2s ease;
-}
-
-.btn-premium-action:hover {
-    opacity: 0.9;
-    color: white;
 }
