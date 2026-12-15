@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo de Repasse - Ariel Coimbra | Unidas</title>
+    <title>Especial de Natal | Catálogo de Repasse - Ariel Coimbra | Unidas</title>
 
     <!-- Meta Tags de Compartilhamento (Open Graph / WhatsApp) -->
-    <meta name="description" content="Catálogo exclusivo de veículos de repasse com margem real e laudo cautelar. Atendimento direto com Ariel Coimbra — Unidas Porto Alegre.">
+    <meta name="description" content="Especial de Natal — Catálogo exclusivo de veículos de repasse com margem real e laudo cautelar. Atendimento direto com Ariel Coimbra — Unidas Porto Alegre.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Ariel Unidas - Repasse">
-    <meta property="og:title" content="Catálogo de Repasse | Ariel Coimbra - Unidas">
-    <meta property="og:description" content="Confira o estoque atualizado em tempo real com tabela FIPE, margem de lucro e laudo cautelar. Pensou em Unidas, lembre de Ariel Coimbra!">
+    <meta property="og:site_name" content="Ariel Unidas - Especial de Natal">
+    <meta property="og:title" content="🎄 Especial de Natal | Catálogo de Repasse - Ariel Coimbra">
+    <meta property="og:description" content="Feche o ano acelerando! Confira o estoque atualizado em tempo real com tabela FIPE, margem de lucro e laudo cautelar.">
     <meta property="og:url" content="https://arielunidas.com.br/">
-    <meta property="og:image" content="https://placehold.co/1200x630/0f172a/f59e0b?text=ARIEL+UNIDAS+%7C+REPASSE">
+    <meta property="og:image" content="https://placehold.co/1200x630/7f1d1d/fbbf24?text=ESPECIAL+DE+NATAL+%7C+ARIEL+UNIDAS">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Bootstrap CSS -->
@@ -26,16 +26,58 @@
     <!-- PapaParse (CSV) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 </head>
-<body>
+<body class="tema-natal">
 
-    <!-- Header / Navbar -->
-    <nav class="navbar navbar-dark bg-dark sticky-top shadow-sm py-2">
+    <!-- Fundo Editorial Natalino Sofisticado (Luzes Bokeh + Filigrana Dourada Sutil) -->
+    <div class="fundo-editorial-natal" aria-hidden="true">
+        <div class="aurora-natal-esquerda"></div>
+        <div class="aurora-natal-direita"></div>
+        <div class="bokeh-natal bokeh-1"></div>
+        <div class="bokeh-natal bokeh-2"></div>
+        <div class="bokeh-natal bokeh-3"></div>
+        <div class="bokeh-natal bokeh-4"></div>
+        <div class="bokeh-natal bokeh-5"></div>
+        <svg class="filigrana-natal-topo" viewBox="0 0 1440 240" preserveAspectRatio="none" width="100%" height="240">
+            <defs>
+                <linearGradient id="fioOuro" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#d97706" stop-opacity="0.03"/>
+                    <stop offset="25%" stop-color="#f59e0b" stop-opacity="0.16"/>
+                    <stop offset="50%" stop-color="#b91c1c" stop-opacity="0.12"/>
+                    <stop offset="75%" stop-color="#f59e0b" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#d97706" stop-opacity="0.03"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,42 Q360,125 720,58 T1440,85" fill="none" stroke="url(#fioOuro)" stroke-width="1.5"/>
+            <path d="M0,95 Q420,25 840,105 T1440,55" fill="none" stroke="url(#fioOuro)" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <!-- Canvas de Neve Suave -->
+    <canvas id="canvas-neve-natal" aria-hidden="true"></canvas>
+
+    <!-- Header / Navbar Natalino -->
+    <nav class="navbar navbar-dark navbar-natal sticky-top shadow-sm py-2">
         <div class="container d-flex justify-content-between align-items-center">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <i class="bi bi-car-front-fill text-warning fs-4"></i>
-                <span>ARIEL <span class="text-warning">UNIDAS</span></span>
+                <span class="logo-natal-wrapper">
+                    <i class="bi bi-car-front-fill text-warning fs-4"></i>
+                    <!-- Gorro de Papai Noel SVG sobre o ícone -->
+                    <svg class="gorro-natal-svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+                        <path d="M10 44 C14 18, 36 10, 52 24 C46 26, 42 32, 44 44 Z" fill="#dc2626"/>
+                        <path d="M46 22 C52 22, 56 28, 54 34 C50 32, 47 27, 46 22 Z" fill="#b91c1c"/>
+                        <circle cx="55" cy="34" r="5.5" fill="#ffffff"/>
+                        <rect x="7" y="40" width="40" height="8" rx="4" fill="#ffffff"/>
+                    </svg>
+                </span>
+                <div class="d-flex flex-column lh-1">
+                    <span>ARIEL <span class="text-warning">UNIDAS</span></span>
+                    <small class="subtitulo-natal">🎄 Especial de Natal</small>
+                </div>
             </a>
             <div class="d-flex align-items-center gap-1 gap-sm-2">
+                <button id="btn-toggle-neve" class="btn btn-outline-light btn-sm rounded-pill px-2 d-flex align-items-center justify-content-center" onclick="alternarNeveNatal()" title="Ligar/Desligar Neve">
+                    <i class="bi bi-snow2 text-info"></i>
+                </button>
                 <button class="btn btn-outline-warning btn-sm rounded-pill fw-semibold px-2 px-sm-3 d-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#modalEndereco" title="Ver Endereço e Contato">
                     <i class="bi bi-geo-alt-fill"></i>
                     <span style="font-size: 0.78rem;">Endereço</span>
@@ -45,21 +87,28 @@
                 </button>
             </div>
         </div>
+        <!-- Cordão de Luzes Pisca-Pisca -->
+        <div class="cordao-luzes-natal" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
     </nav>
 
     <!-- Letreiro Ticker (Novidades) -->
-    <div id="faixa-letreiro-container" class="ticker-wrap" style="display: none;">
+    <div id="faixa-letreiro-container" class="ticker-wrap ticker-natal" style="display: none;">
         <div id="faixa-letreiro-conteudo" class="ticker-move"></div>
     </div>
 
     <!-- Container Principal -->
-    <div class="container my-3 my-md-4">
+    <div class="container my-3 my-md-4 position-relative" style="z-index: 2;">
 
         <!-- Banner / Botão Grupo de Repasse -->
         <div id="box-banner-destaque" class="banner-grupo-repasse mb-2 mb-md-3">
             <div id="banner-grupo-inner" class="banner-grupo-inner">
                 <div id="banner-grupo-info" class="banner-grupo-info" style="display: none;">
-                    <span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-bold d-none d-sm-inline-block" style="font-size: 0.68rem;">REPASSE</span>
+                    <span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-bold d-none d-sm-inline-block" style="font-size: 0.68rem;">🎅 NATAL</span>
                     <span id="texto-banner-destaque" class="fw-medium small texto-banner mb-0"></span>
                 </div>
                 <div id="container-botao-banner" class="banner-grupo-acao">
@@ -73,8 +122,8 @@
         <!-- Filtros e Busca -->
         <div class="row g-2 align-items-center mb-3">
             <div class="col-12 col-md-6">
-                <div class="input-group">
-                    <span class="input-group-text bg-white border-end-0 pe-1"><i class="bi bi-search text-muted"></i></span>
+                <div class="input-group input-group-natal">
+                    <span class="input-group-text bg-white border-end-0 pe-1"><i class="bi bi-search text-danger"></i></span>
                     <input type="text" id="campo-pesquisa" class="form-control border-start-0 ps-2" placeholder="Buscar por modelo, cor ou placa...">
                 </div>
             </div>
@@ -95,9 +144,9 @@
 
         <!-- Carrocerias / Categorias (Exibição Total na Tela Sem Scroll) -->
         <div class="filter-grid-container mb-2">
-            <button class="btn btn-filter-pill active" data-cat="todos">Todos</button>
-            <button class="btn btn-filter-pill" data-cat="novidades">✨ Novidades</button>
-            <button class="btn btn-filter-pill" data-cat="baixou">🔥 Baixou</button>
+            <button class="btn btn-filter-pill active" data-cat="todos">🎄 Todos</button>
+            <button class="btn btn-filter-pill" data-cat="novidades">🎁 Novidades</button>
+            <button class="btn btn-filter-pill" data-cat="baixou">🎅 Baixou</button>
             <button class="btn btn-filter-pill" data-cat="hatch">Hatch</button>
             <button class="btn btn-filter-pill" data-cat="sedan">Sedan</button>
             <button class="btn btn-filter-pill" data-cat="suv">SUV</button>
@@ -105,7 +154,7 @@
         </div>
 
         <!-- Contador e Aviso de Última Atualização -->
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 mb-md-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <span id="contador-veiculos" class="text-muted small fw-semibold">Carregando estoque...</span>
             <span id="status-ultima-atualizacao" class="badge-atualizacao">
                 <span class="ponto-vivo"></span>
@@ -114,13 +163,13 @@
         </div>
 
         <!-- Grid de Veículos: 2 Colunas no Celular / 4 Colunas no PC -->
-        <div id="lista-carros" class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3">
+        <div id="lista-carros" class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3 pt-1">
             <!-- Os cards serão injetados via JavaScript -->
         </div>
     </div>
 
     <!-- Botão Flutuante Discreto do WhatsApp -->
-    <a href="https://wa.me/5551986597751?text=Ol%C3%A1%20Ariel%20Coimbra%20da%20Unidas!%20Vim%20pelo%20cat%C3%A1logo%20de%20repasse%20e%20gostaria%20de%20consultar%20um%20ve%C3%ADculo." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-flutuante" title="Falar com Ariel Coimbra no WhatsApp" aria-label="Falar no WhatsApp">
+    <a href="https://wa.me/5551986597751?text=Ol%C3%A1%20Ariel%20Coimbra%20da%20Unidas!%20Vim%20pelo%20Especial%20de%20Natal%20do%20cat%C3%A1logo%20de%20repasse%20e%20gostaria%20de%20consultar%20um%20ve%C3%ADculo." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-flutuante" title="Falar com Ariel Coimbra no WhatsApp" aria-label="Falar no WhatsApp">
         <i class="bi bi-whatsapp"></i>
     </a>
 
@@ -128,13 +177,13 @@
     <div class="modal fade" id="modalEndereco" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 rounded-4 shadow">
-                <div class="modal-header bg-dark text-white rounded-top-4">
+                <div class="modal-header navbar-natal text-white rounded-top-4">
                     <h5 class="modal-title fw-bold fs-6"><i class="bi bi-geo-alt-fill text-warning"></i> Localização e Atendimento</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
                     <div class="bg-light border rounded-3 p-3 mb-3">
-                        <span class="badge bg-primary mb-2">SEU VENDEDOR PESSOAL</span>
+                        <span class="badge bg-danger mb-2">🎄 ESPECIAL DE NATAL — SEU VENDEDOR PESSOAL</span>
                         <p class="fw-bold text-dark mb-1">Ariel Coimbra — Unidas</p>
                         <p class="text-muted small mb-0">Pensou em Unidas, lembre de Ariel Coimbra!</p>
                     </div>
@@ -167,8 +216,8 @@
     <div class="modal fade" id="modalLoja" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 rounded-4 shadow">
-                <div class="modal-header bg-dark text-white rounded-top-4">
-                    <h5 class="modal-title fw-bold fs-6"><i class="bi bi-shield-lock-fill"></i> Painel Administrativo</h5>
+                <div class="modal-header navbar-natal text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold fs-6"><i class="bi bi-shield-lock-fill text-warning"></i> Painel Administrativo</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -225,8 +274,8 @@
     <div class="modal fade" id="modalGeradorPost" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 rounded-4 shadow">
-                <div class="modal-header bg-dark text-white rounded-top-4">
-                    <h5 class="modal-title fw-bold fs-6"><i class="bi bi-whatsapp text-success"></i> Gerador de Oferta WhatsApp</h5>
+                <div class="modal-header navbar-natal text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold fs-6"><i class="bi bi-whatsapp text-warning"></i> Gerador de Oferta WhatsApp</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -237,8 +286,9 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-bold small">Destaque da Mensagem:</label>
-                        <div class="d-flex gap-2">
+                        <div class="d-flex flex-wrap gap-2">
                             <button id="btn-tag-sem" class="btn btn-sm btn-primary btn-tag-post flex-fill" onclick="selecionarTagPost('', this)">Sem Destaque</button>
+                            <button class="btn btn-sm btn-outline-secondary btn-tag-post flex-fill" onclick="selecionarTagPost('🎄 ESPECIAL DE NATAL! 🎄\n\n', this)">🎄 Natal</button>
                             <button class="btn btn-sm btn-outline-secondary btn-tag-post flex-fill" onclick="selecionarTagPost('⭐ NOVIDADE NA ÁREA! ⭐\n\n', this)">⭐ Novidade</button>
                             <button class="btn btn-sm btn-outline-secondary btn-tag-post flex-fill" onclick="selecionarTagPost('🔥 BAIXOU DE PREÇO! 🔥\n\n', this)">🔥 Baixou</button>
                         </div>
@@ -286,8 +336,8 @@
                         </div>
                         <div class="col-12 col-md-5 d-flex flex-column justify-content-between">
                             <div>
-                                <div class="bg-light p-3 rounded-3 mb-3">
-                                    <span class="text-muted small d-block">VALOR DE REPASSE</span>
+                                <div class="bg-light p-3 rounded-3 mb-3 border-start border-4 border-danger">
+                                    <span class="text-danger fw-bold small d-block">🎄 VALOR DE REPASSE — NATAL</span>
                                     <h3 class="fw-extrabold text-primary m-0" id="modalValor">R$ 00.000</h3>
                                     <div class="d-flex justify-content-between mt-2 small">
                                         <span>FIPE: <strong id="modalFipe">R$ 00.000</strong></span>
