@@ -790,7 +790,7 @@ function atualizarTextoGerado() {
 💰 Preço: ${c.valor}
 📊 FIPE: ${c.fipe}
 🤑 Margem: ${c.margem}
-✅ IPVA PAGO!`;
+✅ IPVA 2027 PAGO!`;
 
     document.getElementById('textoPostPronto').innerText = mensagemFinal;
 }
